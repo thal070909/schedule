@@ -7,14 +7,17 @@ import com.example.schedule.repository.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
 
+    // [Lv 1] 일정 생성
     public ScheduleResponseDto createSchedule(ScheduleRequestDto requestDto) {
-        // 1. 요청받은 데이터로 새로운 일정(Entity) 생성
+
         Schedule schedule = new Schedule(
                 requestDto.getTitle(),
                 requestDto.getContent(),
@@ -22,10 +25,34 @@ public class ScheduleService {
                 requestDto.getPassword()
         );
 
-        // 2. DB에 일정 저장
         Schedule savedSchedule = scheduleRepository.save(schedule);
 
-        // 3. 저장된 일정을 응답용 DTO로 변환하여 반환 (비밀번호 제외됨)
         return new ScheduleResponseDto(savedSchedule);
+    }
+
+    // 전체 일정 조회
+    public List<ScheduleResponseDto> getSchedules(String author) {
+        List<Schedule> scheduleList;
+
+        if (author == null) {
+
+            scheduleList = scheduleRepository.findAllByOrderByModifiedAtDesc();
+        } else {
+            scheduleList = scheduleRepository.findAllByAuthorOrderByModifiedAtDesc(author);
+        }
+
+        return scheduleList.stream()
+                .map(ScheduleResponseDto::new)
+                .toList();
+    }
+
+
+    public ScheduleResponseDto getSchedule(Long id) {
+
+        Schedule schedule = scheduleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("선택한 일정이 존재하지 않습니다."));
+
+
+        return new ScheduleResponseDto(schedule);
     }
 }

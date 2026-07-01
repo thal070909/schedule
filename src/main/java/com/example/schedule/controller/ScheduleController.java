@@ -6,6 +6,8 @@ import com.example.schedule.service.ScheduleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/schedules")
 @RequiredArgsConstructor
@@ -13,8 +15,21 @@ public class ScheduleController {
 
     private final ScheduleService scheduleService;
 
+    // 일정 생성
     @PostMapping
     public ScheduleResponseDto createSchedule(@RequestBody ScheduleRequestDto requestDto) {
         return scheduleService.createSchedule(requestDto);
+    }
+
+    // 전체 일정 조회
+    @GetMapping
+    public List<ScheduleResponseDto> getSchedules(@RequestParam(required = false) String author) {
+        return scheduleService.getSchedules(author);
+    }
+
+    // 선택 일정 조회
+    @GetMapping("/{id}")
+    public ScheduleResponseDto getSchedule(@PathVariable Long id) {
+        return scheduleService.getSchedule(id);
     }
 }

@@ -44,5 +44,6 @@ public class Schedule {
         this.content = content;
         this.author = author;
         this.password = password;
+
     }
 }
