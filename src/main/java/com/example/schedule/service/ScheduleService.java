@@ -55,4 +55,19 @@ public class ScheduleService {
 
         return new ScheduleResponseDto(schedule);
     }
+    // 선택한 일정 수정
+    @org.springframework.transaction.annotation.Transactional // 수정 작업에 필수! (수정 완료 시 자동으로 DB 반영)
+    public ScheduleResponseDto updateSchedule(Long id, ScheduleRequestDto requestDto) {
+
+        Schedule schedule = scheduleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("선택한 일정이 존재하지 않습니다."));
+
+        if (!schedule.getPassword().equals(requestDto.getPassword())) {
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+        }
+
+        schedule.update(requestDto.getTitle(), requestDto.getAuthor());
+
+        return new ScheduleResponseDto(schedule);
+    }
 }
