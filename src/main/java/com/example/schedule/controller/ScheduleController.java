@@ -37,4 +37,10 @@ public class ScheduleController {
     public ScheduleResponseDto updateSchedule(@PathVariable Long id, @RequestBody ScheduleRequestDto requestDto) {
         return scheduleService.updateSchedule(id, requestDto);
     }
+    //  선택 일정 삭제
+    @DeleteMapping("/{id}")
+    public String deleteSchedule(@PathVariable Long id, @RequestBody ScheduleRequestDto requestDto) {
+        scheduleService.deleteSchedule(id, requestDto.getPassword());
+        return "일정이 삭제되었습니다.";
+    }
 }
