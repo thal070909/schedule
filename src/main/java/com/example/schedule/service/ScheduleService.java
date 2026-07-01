@@ -15,7 +15,7 @@ public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
 
-    // [Lv 1] 일정 생성
+    //  일정 생성
     public ScheduleResponseDto createSchedule(ScheduleRequestDto requestDto) {
 
         Schedule schedule = new Schedule(
@@ -56,7 +56,7 @@ public class ScheduleService {
         return new ScheduleResponseDto(schedule);
     }
     // 선택한 일정 수정
-    @org.springframework.transaction.annotation.Transactional // 수정 작업에 필수! (수정 완료 시 자동으로 DB 반영)
+    @org.springframework.transaction.annotation.Transactional
     public ScheduleResponseDto updateSchedule(Long id, ScheduleRequestDto requestDto) {
 
         Schedule schedule = scheduleRepository.findById(id)
